@@ -28,28 +28,21 @@
           </li>
         </ul>
       </div>
-      <div>
-        <div class="col">
-          <div class="title">Skills & Technologies</div>
-          <hr />
-          <ul class="list" v-for="item in technologiesList" :key="item">
-            <li v-if="item['visible']" class="card">
-              <div class="line">
-                <font-awesome-icon :icon="['fas', 'code']" class="icon" />
-                <div class="technology">
-                  <span class="name">{{ item.name }}</span>
-                  <small class="type">{{ item.type }}</small>
-                </div>
-                <div class="percentage">{{ item.percentage }}%</div>
-              </div>
-              <div class="progress-container">
-                <div
-                  class="progress-bar"
-                  :style="{ width: item['percentage'] + '%' }"
-                ></div>
-              </div>
-            </li>
-          </ul>
+      <div class="col skills-column">
+        <div class="title">Skills & Technologies</div>
+        <hr />
+
+        <div class="skills-grid">
+          <div v-for="group in technologiesList" :key="group.title" class="skills-card">
+            <h3>{{ group.title }}</h3>
+
+            <ul class="technology-list">
+              <li v-for="item in group.items" :key="item.name" class="technology-item">
+                <font-awesome-icon :icon="['fas', 'code']" class="technology-icon" />
+                <span>{{ item.name }}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -67,7 +60,7 @@
   </section>
 </template>
 <script setup>
-import { getVisibleTechnologies } from "@/services/technologiesService";
+import { getTechnologies } from "@/services/technologiesService";
 import SectionHeader from "./SectionHeader.vue";
 import { ref, onMounted } from "vue";
 const badgeTitle = "about me";
@@ -84,12 +77,18 @@ const bringList = [
   "Agile Team Collaboration",
 ];
 const technologiesList = ref([]);
-onMounted(async () => {
-  const res = await getVisibleTechnologies();
-  if (res.success) {
-    technologiesList.value = res.technologies;
+const fetchTechnologies = async () => {
+  try {
+    technologiesList.value = await getTechnologies();
+  } catch (error) {
+    console.error(error);
   }
+};
+
+onMounted(() => {
+  fetchTechnologies();
 });
+
 const counts = [
   {
     icon: { type: "fas", name: "award" },

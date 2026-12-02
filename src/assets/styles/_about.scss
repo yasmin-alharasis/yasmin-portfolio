@@ -4,7 +4,7 @@
 .about {
   @include main_container;
   .container {
-    @include grid($columns: repeat(2, 1fr), $gap: 70px);
+    @include grid($columns: repeat(2, minmax(0, 1fr)), $gap: 70px);
     margin: 40px 0;
     font-size: 1.1rem;
     .title {
@@ -39,37 +39,57 @@
     .icon {
       color: $primary;
     }
-    .card {
-      @include card;
+    .skills-column {
+      min-width: 0;
 
-      .line {
-        @include grid($columns: 1fr 10fr 1fr, $align: center, $gap: 10px);
-        width: 100%;
-        .technology {
-          @include flex($direction: column);
-          line-height: 1.3;
-          font-size: 14px;
-          .name {
-            font-weight: bold;
+      .skills-grid {
+        @include grid($columns: repeat(1, minmax(0, 1fr)), $gap: 15px);
+      }
+
+      .skills-card {
+        border: 1px solid rgba($primary, 0.7);
+        border-radius: 16px;
+        padding: 18px 12px;
+        background: rgba($primary, 0.03);
+        min-width: 0;
+
+        h3 {
+          text-align: center;
+          font-size: 1.15rem;
+          margin-bottom: 20px;
+          text-transform: capitalize;
+        }
+
+        .technology-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+
+          @include flex($gap: 8px, $align: center, $justify: center);
+
+          flex-wrap: wrap;
+        }
+
+        .technology-item {
+          @include flex($gap: 7px, $align: center);
+
+          padding: 8px 10px;
+          border: 1px solid rgba($secondary, 0.5);
+          border-radius: 10px;
+          color: $secondary;
+          font-size: 0.85rem;
+          transition: all 0.3s ease;
+
+          .technology-icon {
+            color: $primary;
+          }
+
+          &:hover {
+            border-color: $primary;
             color: var(--color-text);
+            transform: translateY(-2px);
           }
         }
-        .percentage {
-          color: $primary;
-        }
-      }
-      .progress-container {
-        width: 100%;
-        height: 5px;
-        background: rgba($primary, 0.1);
-        border-radius: 10px;
-        overflow: hidden;
-      }
-
-      .progress-bar {
-        height: 100%;
-        background: rgba($primary, 0.6);
-        border-radius: 10px;
       }
     }
   }
@@ -100,11 +120,25 @@
     .counts {
       @include grid($columns: repeat(2, 1fr));
     }
+    .container {
+      @include grid($columns: 1fr, $gap: 40px);
+      .skills-column {
+        .skills-grid {
+          @include grid($columns: repeat(2, 1fr));
+        }
+      }
+    }
   }
   // Mobile
   @include mobile {
     .container {
-      @include grid($columns: 1fr);
+      @include grid($columns: 1fr, $gap: 35px);
+
+      .skills-column {
+        .skills-grid {
+          @include grid($columns: 1fr, $gap: 20px);
+        }
+      }
     }
     .counts {
       @include grid($columns: repeat(2, 1fr));

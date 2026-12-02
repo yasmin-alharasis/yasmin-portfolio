@@ -71,10 +71,10 @@
     @include flex($direction: column, $align: $align, $justify: center, $gap: 18px);
   }
 }
-@mixin card($type: null, $mr: 15px 0, $pa: 10px, $icon-pa: 5px) {
+@mixin card($type: null, $mr: 15px 0, $pa: 10px, $icon-pa: 5px,$border-color: $light-gray) {
   will-change: transform;
   border-radius: 10px;
-  border: 1px solid $light-gray;
+  border: 1px solid $border-color;
   padding: $pa;
   margin: $mr;
   transition: transform 0.3s ease;
