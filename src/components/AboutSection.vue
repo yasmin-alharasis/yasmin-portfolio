@@ -38,7 +38,7 @@
 
             <ul class="technology-list">
               <li v-for="item in group.items" :key="item.name" class="technology-item">
-                <font-awesome-icon :icon="['fas', 'code']" class="technology-icon" />
+                <Icon :icon="item.icon" class="technology-icon" />
                 <span>{{ item.name }}</span>
               </li>
             </ul>
@@ -63,6 +63,7 @@
 import { getTechnologies } from "@/services/technologiesService";
 import SectionHeader from "./SectionHeader.vue";
 import { ref, onMounted } from "vue";
+import { Icon } from "@iconify/vue";
 const badgeTitle = "about me";
 const subtitle = "building digital solutions";
 const description =
